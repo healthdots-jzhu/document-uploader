@@ -1,0 +1,51 @@
+{
+  "profileId": "default-v1",
+  "maxFilesPerRequest": 25,
+  "maxRequestSizeMb": 100,
+  "allowedTypes": [
+    {
+      "typeId": "pdf",
+      "extensions": ["pdf"],
+      "mimeTypes": ["application/pdf"],
+      "magicBytes": [{"offset": 0, "hex": "25504446"}],
+      "maxSizeMb": 1024,
+      "deepValidator": "pdf",
+      "rules": {"allowEncrypted": false, "allowJavaScript": false, "allowEmbeddedFiles": false}
+    },
+    {
+      "typeId": "docx",
+      "extensions": ["docx"],
+      "mimeTypes": ["application/vnd.openxmlformats-officedocument.wordprocessingml.document"],
+      "magicBytes": [{"offset": 0, "hex": "504B0304"}],
+      "maxSizeMb": 200,
+      "deepValidator": "ooxml",
+      "rules": {"allowMacros": false, "requiredEntries": ["word/document.xml"],
+                "maxUncompressedMb": 1024, "maxCompressionRatio": 100, "maxEntries": 10000}
+    },
+    {
+      "typeId": "xlsx",
+      "extensions": ["xlsx"],
+      "mimeTypes": ["application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"],
+      "magicBytes": [{"offset": 0, "hex": "504B0304"}],
+      "maxSizeMb": 200,
+      "deepValidator": "ooxml",
+      "rules": {"allowMacros": false, "requiredEntries": ["xl/workbook.xml"],
+                "maxUncompressedMb": 1024, "maxCompressionRatio": 100, "maxEntries": 10000}
+    },
+    {
+      "typeId": "png", "extensions": ["png"], "mimeTypes": ["image/png"],
+      "magicBytes": [{"offset": 0, "hex": "89504E470D0A1A0A"}], "maxSizeMb": 50
+    },
+    {
+      "typeId": "jpeg", "extensions": ["jpg", "jpeg"], "mimeTypes": ["image/jpeg"],
+      "magicBytes": [{"offset": 0, "hex": "FFD8FF"}], "maxSizeMb": 50
+    },
+    {
+      "typeId": "tiff", "extensions": ["tif", "tiff"], "mimeTypes": ["image/tiff"],
+      "magicBytes": [{"offset": 0, "hex": "49492A00"}, {"offset": 0, "hex": "4D4D002A"}],
+      "maxSizeMb": 500
+    }
+  ],
+  "tenantOverrides": {"acme": ["pdf", "png"]}
+}
+

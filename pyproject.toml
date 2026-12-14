@@ -1,0 +1,56 @@
+[project]
+name = "docsvc"
+version = "0.1.0"
+description = "Secure document ingestion service on AWS"
+readme = "README.md"
+license = "MIT"
+# The Lambda and container images run Python 3.12.
+requires-python = "==3.12.*"
+dependencies = []
+
+[dependency-groups]
+# Shared by every runtime image (src/docsvc_common).
+common = [
+    "boto3>=1.35",
+    "pydantic>=2.7,<3",
+    "python-ulid>=2.7",
+]
+# One group per container image, exported to src/requirements/<group>.txt by scripts/lock.py.
+lambda = [
+    { include-group = "common" },
+    "aws-lambda-powertools>=3.0,<4",
+    "pypdf>=5,<6",
+]
+upload = [
+    { include-group = "common" },
+    "fastapi>=0.115,<1",
+    "uvicorn[standard]>=0.30",
+    "python-multipart>=0.0.9",
+    "pyjwt[crypto]>=2.9",
+]
+scanner = [
+    { include-group = "common" },
+]
+# The CDK app; app.py validates the document-type policy with docsvc_common at synth time.
+cdk = [
+    { include-group = "common" },
+    "aws-cdk-lib>=2.170.0",
+    "constructs>=10.3.0",
+]
+# Installed by default (`uv sync`): everything, plus test tools and the client SDK's requests.
+dev = [
+    { include-group = "cdk" },
+    { include-group = "lambda" },
+    { include-group = "upload" },
+    "pytest>=8",
+    "moto[dynamodb]>=5",
+    "requests>=2.32",
+]
+
+[tool.uv]
+# An application, not a library: nothing to build or install.
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]

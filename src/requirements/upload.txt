@@ -1,0 +1,6 @@
+-r common.txt
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+pyjwt[crypto]>=2.9
+

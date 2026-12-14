@@ -1,0 +1,10 @@
+{
+  "app": "uv run python app.py",
+  "context": {
+    "cognitoDomainPrefix": "CHANGE-ME-docsvc-dev",
+    "corsOrigins": ["http://localhost:3000"],
+    "webCallbackUrls": ["http://localhost:3000/callback"],
+    "allowInsecureHttp": false
+  }
+}
+

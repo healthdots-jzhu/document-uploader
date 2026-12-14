@@ -1,0 +1,9 @@
+FROM public.ecr.aws/lambda/python:3.12
+COPY requirements/ /tmp/requirements/
+# Generated from uv.lock by scripts/lock.py: every package pinned and hash-checked.
+RUN pip install --no-cache-dir --require-hashes --no-deps -r /tmp/requirements/lambda.txt --target "${LAMBDA_TASK_ROOT}"
+COPY docsvc_common/ ${LAMBDA_TASK_ROOT}/docsvc_common/
+COPY control_api/ ${LAMBDA_TASK_ROOT}/control_api/
+COPY pipeline/ ${LAMBDA_TASK_ROOT}/pipeline/
+CMD ["control_api.handler.handler"]
+

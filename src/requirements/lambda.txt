@@ -1,0 +1,4 @@
+-r common.txt
+aws-lambda-powertools>=3.0,<4
+pypdf>=5,<6
+
